@@ -172,4 +172,56 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // 7. Contact Form Handling
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalBtnContent = submitBtn.innerHTML;
+            
+            // Set loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner animate-spin mr-2"></i> Sending...';
+            
+            // Simulate sending message (1.5 seconds)
+            setTimeout(() => {
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+                
+                // Show a modern custom success toast
+                const successDiv = document.createElement('div');
+                successDiv.className = 'fixed bottom-8 left-8 bg-slate-900 border border-gold-500/40 text-slate-100 px-6 py-4 rounded-2xl shadow-2xl flex items-center space-x-3 z-50 transform translate-y-8 opacity-0 transition-all duration-300';
+                successDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-gold-500/20 flex items-center justify-center text-gold-500">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Message Sent!</p>
+                        <p class="text-xs text-slate-400">Thank you. Siva will get back to you soon.</p>
+                    </div>
+                `;
+                document.body.appendChild(successDiv);
+                
+                // Animate toast in
+                setTimeout(() => {
+                    successDiv.classList.remove('translate-y-8', 'opacity-0');
+                }, 10);
+                
+                // Animate toast out after 4 seconds
+                setTimeout(() => {
+                    successDiv.classList.add('translate-y-8', 'opacity-0');
+                    setTimeout(() => {
+                        successDiv.remove();
+                    }, 300);
+                }, 4000);
+                
+                // Clear the form
+                contactForm.reset();
+            }, 1500);
+        });
+    }
 });
